@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Goldman Sachs - Gmail View</title>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Roboto', 'Google Sans', Arial, sans-serif;
+            background: #f1f3f4;
+            color: #202124;
+        }
+        
+        /* Gmail-style header */
+        .gmail-header {
+            background: white;
+            padding: 8px 20px;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .gmail-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            color: #5f6368;
+        }
+        
+        .gmail-logo img {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .search-bar {
+            flex: 1;
+            max-width: 720px;
+            background: #f1f3f4;
+            border-radius: 8px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .search-bar input {
+            border: none;
+            background: none;
+            flex: 1;
+            font-size: 16px;
+            outline: none;
+        }
+        
+        /* Email list */
+        .email-list {
+            max-width: 1400px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+        }
+        
+        .email-item {
+            display: grid;
+            grid-template-columns: 40px 24px 200px 1fr 100px;
+            align-items: center;
+            padding: 8px 16px;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+        
+        .email-item:hover {
+            box-shadow: inset 1px 0 0 #dadce0, inset -1px 0 0 #dadce0, 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+            z-index: 1;
+            position: relative;
+        }
+        
+        .email-checkbox {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .email-star {
+            color: #fbbc04;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        
+        .email-sender {
+            font-weight: 500;
+            color: #202124;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .email-content-preview {
+            display: flex;
+            gap: 8px;
+            overflow: hidden;
+        }
+        
+        .email-subject {
+            font-weight: 500;
+            color: #202124;
+        }
+        
+        .email-snippet {
+            color: #5f6368;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .email-date {
+            text-align: right;
+            color: #202124;
+            font-size: 14px;
+        }
+        
+        /* Email detail view */
+        .email-detail {
+            max-width: 1200px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+            display: none;
+        }
+        
+        .email-detail.active {
+            display: block;
+        }
+        
+        .email-detail-header {
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 20px;
+        }
+        
+        .email-detail-subject {
+            font-size: 22px;
+            font-weight: 400;
+            color: #202124;
+            margin-bottom: 16px;
+        }
+        
+        .email-detail-metadata {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .sender-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 500;
+        }
+        
+        .email-detail-from {
+            flex: 1;
+        }
+        
+        .sender-name {
+            font-weight: 500;
+            color: #202124;
+        }
+        
+        .sender-email {
+            color: #5f6368;
+            font-size: 14px;
+        }
+        
+        .email-detail-date {
+            color: #5f6368;
+            font-size: 14px;
+        }
+        
+        .email-detail-body {
+            line-height: 1.5;
+            color: #202124;
+            font-size: 14px;
+        }
+        
+        /* Goldman-specific styling */
+        .goldman-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 13px;
+        }
+        
+        .goldman-table th {
+            background: #f8f9fa;
+            padding: 8px;
+            text-align: left;
+            font-weight: 500;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .goldman-table td {
+            padding: 8px;
+            border-bottom: 1px solid #f1f3f4;
+        }
+        
+        .rating-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .rating-buy { background: #e6f4ea; color: #137333; }
+        .rating-sell { background: #fce8e6; color: #c5221f; }
+        .rating-neutral { background: #fef7e0; color: #ea8600; }
+        
+        .price-change {
+            font-weight: 500;
+        }
+        
+        .price-up { color: #137333; }
+        .price-down { color: #c5221f; }
+        
+        /* Attachments */
+        .attachments {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .attachment-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="gmail-header">
+        <div class="gmail-logo">
+            <svg width="40" height="40" viewBox="0 0 256 193"><path fill="#4285F4" d="M58.182 192.05V93.14L27.507 65.077L0 49.504v125.091c0 9.658 7.825 17.455 17.455 17.455h40.727z"/><path fill="#34A853" d="M197.818 192.05h40.727c9.659 0 17.455-7.826 17.455-17.455V49.505l-31.156 17.837-27.026 25.798v98.91z"/><path fill="#EA4335" d="M58.182 93.14l-4.174-38.647 4.174-36.989L128 69.868l69.818-52.364 4.669 34.992-4.669 40.644L128 145.504z"/><path fill="#FBBC04" d="M197.818 17.504V93.14L256 49.504V26.231c0-21.585-24.64-33.89-41.89-20.945l-16.292 12.218z"/><path fill="#C5221F" d="M0 49.504l26.698 20.07L58.182 93.14V17.504L41.89 5.286C24.61-7.66 0 4.646 0 26.23v23.273z"/></svg>
+            <span>Gmail</span>
+        </div>
+        <div class="search-bar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#5f6368"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="text" placeholder="Search Goldman Sachs emails" value="from:goldman">
+        </div>
+    </div>
+    
+    <div class="email-list">
+
+        <div class="email-item" onclick="showEmail(1)">
+            <input type="checkbox" class="email-checkbox">
+            <span class="email-star">☆</span>
+            <div class="email-sender">Goldman Sachs</div>
+            <div class="email-content-preview">
+                <span class="email-subject">Australia Daily Cable</span>
+                <span class="email-snippet"> - Australia Daily Cable /* styles to account for Outlook/Hotmail peculiarities */ .ExternalClass { wid</span>
+            </div>
+            <div class="email-date">Oct 07</div>
+        </div>
+        
+        <div class="email-item" onclick="showEmail(2)">
+            <input type="checkbox" class="email-checkbox">
+            <span class="email-star">☆</span>
+            <div class="email-sender">Goldman Sachs</div>
+            <div class="email-content-preview">
+                <span class="email-subject">Australia Daily Cable</span>
+                <span class="email-snippet"> - Australia Daily Cable /* styles to account for Outlook/Hotmail peculiarities */ .ExternalClass { wid</span>
+            </div>
+            <div class="email-date">Oct 06</div>
+        </div>
+        </div>
+        <div class="email-detail" id="email-1">
+            <div class="email-detail-header">
+                <div class="email-detail-subject">Australia Daily Cable</div>
+                <div class="email-detail-metadata">
+                    <div class="sender-avatar">GS</div>
+                    <div class="email-detail-from">
+                        <div class="sender-name">Goldman Sachs</div>
+                        <div class="sender-email">Goldman Sachs <gs-portal-emails@alerts.publishing.gs.com></div>
+                    </div>
+                    <div class="email-detail-date">2025-10-07T19:31:54+00:00</div>
+                </div>
+            </div>
+            <div class="email-detail-body">
+        <table class="goldman-table"><tr><th>Company Name</th><th>Rating</th><th>Last price</th><th>New</th><th>Old</th><th>TP period</th><th>Return pot.</th><th>Change Date</th></tr><tr><td>Australia Daily CableMacro & StrategyAustralia: Consumer Sentiment: Further decline to 9% below the long-run averageEconomics Research-Andrew Boak, CFA, Oscar ToNew Zealand: NZIER QSBO: Businesses report still weak conditions in 3Q2025Economics Research-Andrew Boak, CFA, Oscar ToANZ EquityASX Ltd. (ASX.AX): Sep-25 Q Trends: Activity broadly strong ex Futures; CBOE unlikely a major threat yetEquity Research-Julian Braganza, FIAAAustralia Insurance: Model update: Mark to Market for General InsurersEquity Research-Julian Braganza, FIAAFirst TakesWEB Travel Group (WEB.AX): First Take: 1H26 TTV and Booking update in line with AGM guidance; BuyEquity Research-James Leigh, CFA, Rayanne HaidarGlobal MacroGlobal Markets Daily: EM Sovereign Credit — Record Issuance Focused On the Belly (Engel)Economics Research-Victor EngelGlobal Markets Analyst: The Supply/Demand Drivers of Higher G10 Long-End Risk Premium (Marshall/Freycenet/Zu)Economics Research-William Marshall, Simon Freycenet, Bill ZuGlobal Rates Notes: OATs Pricing Election UncertaintyEconomics Research-Simon Freycenet, George Cole, Friedrich SchaperGOAL Kickstart: Europe decoupling - underperformance resumes with French concernsPortfolio Strategy Research-Andrea Ferrario, Giovanni Ferrannini, Christian Mueller-Glissmann, CFA, Alessandro Giglio, Peter OppenheimerTarget Price ChangesCompany NameRatingLast priceNewOldTP periodReturn pot.Change DateASX Ltd.SellA$58.06A$62.00A$62.5012m6.8%7 Oct 25Insurance Australia GroupNeutralA$8.30A$9.10A$9.0012m9.6%7 Oct 25QBE Insurance GroupBuyA$21.20A$25.25A$25.0012m19.1%7 Oct 25Suncorp GroupNeutralA$20.52A$22.75A$22.5012m10.9%7 Oct 25Global Investment ResearchThis email has been set up for you as aCustom Alert. If you do not wish to receive this e-mail, clickhereto unsubscribe.For Reg AC certification and other important disclosures, see the Disclosure Appendix, or go toresearch.gs.com/disclosures/hedge.htmlLegal Disclaimers & Disclosures</td><td></td><td></td><td>Australia Daily CableMacro & StrategyAustralia: Consumer Sentiment: Further decline to 9% below the long-run averageEconomics Research-Andrew Boak, CFA, Oscar ToNew Zealand: NZIER QSBO: Businesses report still weak conditions in 3Q2025Economics Research-Andrew Boak, CFA, Oscar ToANZ EquityASX Ltd. (ASX.AX): Sep-25 Q Trends: Activity broadly strong ex Futures; CBOE unlikely a major threat yetEquity Research-Julian Braganza, FIAAAustralia Insurance: Model update: Mark to Market for General InsurersEquity Research-Julian Braganza, FIAAFirst TakesWEB Travel Group (WEB.AX): First Take: 1H26 TTV and Booking update in line with AGM guidance; BuyEquity Research-James Leigh, CFA, Rayanne HaidarGlobal MacroGlobal Markets Daily: EM Sovereign Credit — Record Issuance Focused On the Belly (Engel)Economics Research-Victor EngelGlobal Markets Analyst: The Supply/Demand Drivers of Higher G10 Long-End Risk Premium (Marshall/Freycenet/Zu)Economics Research-William Marshall, Simon Freycenet, Bill ZuGlobal Rates Notes: OATs Pricing Election UncertaintyEconomics Research-Simon Freycenet, George Cole, Friedrich SchaperGOAL Kickstart: Europe decoupling - underperformance resumes with French concernsPortfolio Strategy Research-Andrea Ferrario, Giovanni Ferrannini, Christian Mueller-Glissmann, CFA, Alessandro Giglio, Peter OppenheimerTarget Price ChangesCompany NameRatingLast priceNewOldTP periodReturn pot.Change DateASX Ltd.SellA$58.06A$62.00A$62.5012m6.8%7 Oct 25Insurance Australia GroupNeutralA$8.30A$9.10A$9.0012m9.6%7 Oct 25QBE Insurance GroupBuyA$21.20A$25.25A$25.0012m19.1%7 Oct 25Suncorp GroupNeutralA$20.52A$22.75A$22.5012m10.9%7 Oct 25Global Investment ResearchThis email has been set up for you as aCustom Alert. If you do not wish to receive this e-mail, clickhereto unsubscribe.For Reg AC certification and other important disclosures, see the Disclosure Appendix, or go toresearch.gs.com/disclosures/hedge.htmlLegal Disclaimers & Disclosures</td><td></td><td></td><td>Macro & Strategy</td><td></td></tr><tr><td></td><td></td></tr><tr><td></td></tr><tr><td>Australia Daily CableMacro & StrategyAustralia: Consumer Sentiment: Further decline to 9% below the long-run averageEconomics Research-Andrew Boak, CFA, Oscar ToNew Zealand: NZIER QSBO: Businesses report still weak conditions in 3Q2025Economics Research-Andrew Boak, CFA, Oscar ToANZ EquityASX Ltd. (ASX.AX): Sep-25 Q Trends: Activity broadly strong ex Futures; CBOE unlikely a major threat yetEquity Research-Julian Braganza, FIAAAustralia Insurance: Model update: Mark to Market for General InsurersEquity Research-Julian Braganza, FIAAFirst TakesWEB Travel Group (WEB.AX): First Take: 1H26 TTV and Booking update in line with AGM guidance; BuyEquity Research-James Leigh, CFA, Rayanne HaidarGlobal MacroGlobal Markets Daily: EM Sovereign Credit — Record Issuance Focused On the Belly (Engel)Economics Research-Victor EngelGlobal Markets Analyst: The Supply/Demand Drivers of Higher G10 Long-End Risk Premium (Marshall/Freycenet/Zu)Economics Research-William Marshall, Simon Freycenet, Bill ZuGlobal Rates Notes: OATs Pricing Election UncertaintyEconomics Research-Simon Freycenet, George Cole, Friedrich SchaperGOAL Kickstart: Europe decoupling - underperformance resumes with French concernsPortfolio Strategy Research-Andrea Ferrario, Giovanni Ferrannini, Christian Mueller-Glissmann, CFA, Alessandro Giglio, Peter OppenheimerTarget Price ChangesCompany NameRatingLast priceNewOldTP periodReturn pot.Change DateASX Ltd.SellA$58.06A$62.00A$62.5012m6.8%7 Oct 25Insurance Australia GroupNeutralA$8.30A$9.10A$9.0012m9.6%7 Oct 25QBE Insurance GroupBuyA$21.20A$25.25A$25.0012m19.1%7 Oct 25Suncorp GroupNeutralA$20.52A$22.75A$22.5012m10.9%7 Oct 25Global Investment ResearchThis email has been set up for you as aCustom Alert. If you do not wish to receive this e-mail, clickhereto unsubscribe.For Reg AC certification and other important disclosures, see the Disclosure Appendix, or go toresearch.gs.com/disclosures/hedge.htmlLegal Disclaimers & Disclosures</td><td></td><td></td><td>Macro & Strategy</td><td></td><td></td><td></td><td>Australia: Consumer Sentiment: Further decline to 9% below the long-run average</td></tr><tr><td></td></tr><tr><td></td><td>Macro & Strategy</td><td></td></tr><tr><td></td></tr><tr><td></td></tr><tr><td>Australia: Consumer Sentiment: Further decline to 9% below the long-run average</td></tr><tr><td>Economics Research-Andrew Boak, CFA, Oscar To</td></tr></table><table class="goldman-table"><tr><th>Company Name</th><th>Rating</th><th>Last price</th><th>New</th><th>Old</th><th>TP period</th><th>Return pot.</th><th>Change Date</th></tr><tr><td></td><td></td></tr><tr><td></td></tr><tr><td>Australia Daily CableMacro & StrategyAustralia: Consumer Sentiment: Further decline to 9% below the long-run averageEconomics Research-Andrew Boak, CFA, Oscar ToNew Zealand: NZIER QSBO: Businesses report still weak conditions in 3Q2025Economics Research-Andrew Boak, CFA, Oscar ToANZ EquityASX Ltd. (ASX.AX): Sep-25 Q Trends: Activity broadly strong ex Futures; CBOE unlikely a major threat yetEquity Research-Julian Braganza, FIAAAustralia Insurance: Model update: Mark to Market for General InsurersEquity Research-Julian Braganza, FIAAFirst TakesWEB Travel Group (WEB.AX): First Take: 1H26 TTV and Booking update in line with AGM guidance; BuyEquity Research-James Leigh, CFA, Rayanne HaidarGlobal MacroGlobal Markets Daily: EM Sovereign Credit — Record Issuance Focused On the Belly (Engel)Economics Research-Victor EngelGlobal Markets Analyst: The Supply/Demand Drivers of Higher G10 Long-End Risk Premium (Marshall/Freycenet/Zu)Economics Research-William Marshall, Simon Freycenet, Bill ZuGlobal Rates Notes: OATs Pricing Election UncertaintyEconomics Research-Simon Freycenet, George Cole, Friedrich SchaperGOAL Kickstart: Europe decoupling - underperformance resumes with French concernsPortfolio Strategy Research-Andrea Ferrario, Giovanni Ferrannini, Christian Mueller-Glissmann, CFA, Alessandro Giglio, Peter OppenheimerTarget Price ChangesCompany NameRatingLast priceNewOldTP periodReturn pot.Change DateASX Ltd.SellA$58.06A$62.00A$62.5012m6.8%7 Oct 25Insurance Australia GroupNeutralA$8.30A$9.10A$9.0012m9.6%7 Oct 25QBE Insurance GroupBuyA$21.20A$25.25A$25.0012m19.1%7 Oct 25Suncorp GroupNeutralA$20.52A$22.75A$22.5012m10.9%7 Oct 25Global Investment ResearchThis email has been set up for you as aCustom Alert. If you do not wish to receive this e-mail, clickhereto unsubscribe.For Reg AC certification and other important disclosures, see the Disclosure Appendix, or go toresearch.gs.com/disclosures/hedge.htmlLegal Disclaimers & Disclosures</td><td></td><td></td><td>Macro & Strategy</td><td></td><td></td><td></td><td>Australia: Consumer Sentiment: Further decline to 9% below the long-run average</td></tr><tr><td></td></tr><tr><td></td><td>Macro & Strategy</td><td></td></tr><tr><td></td></tr><tr><td></td></tr><tr><td>Australia: Consumer Sentiment: Further decline to 9% below the long-run average</td></tr><tr><td>Economics Research-Andrew Boak, CFA, Oscar To</td></tr><tr><td></td></tr></table></div></div>
+        <div class="email-detail" id="email-2">
+            <div class="email-detail-header">
+                <div class="email-detail-subject">Australia Daily Cable</div>
+                <div class="email-detail-metadata">
+                    <div class="sender-avatar">GS</div>
+                    <div class="email-detail-from">
+                        <div class="sender-name">Goldman Sachs</div>
+                        <div class="sender-email">Goldman Sachs <gs-portal-emails@alerts.publishing.gs.com></div>
+                    </div>
+                    <div class="email-detail-date">2025-10-06T19:31:31+00:00</div>
+                </div>
+            </div>
+            <div class="email-detail-body">
+        <table class="goldman-table"><tr><th>Company Name</th><th>Ticker</th><th>New</th><th>Old</th><th>Rating Since</th><th>Company Name</th><th>Ticker</th><th>New</th></tr><tr><td>Australia Daily CableIn FocusAPA Group (APA.AX): Potential for meaningful growth, but policy/demand uncertainty limits near-term opportunities; initiate at NeutralEquity Research-Henry Meyer, Isaac BrookeAPA is uniquely positioned to benefit from a growing reliance on its Southernhaul gas pipeline capacity as Victorian production declines and peak gas demand rises to firm variable renewable power. However, we think major...ANZ EquityGlobal Steel: The steel market barometer: August 2025Equity Research-Marcio Farid, Matt Greene, Paul Young, Trina Chen, Yuting Yang, Mike HarrisCarbonomics: 12 November: Conference agenda and registration link; c.30 CEOs in London to discuss Growth, Energy Security and InnovationEquity Research-Michele Della Vigna, CFA, Alberto Gandolfi, Ajay Patel, Patrick Creuset, Mohammed Moawalla, Duffy Fischer, Georgina Fraser, Ph.D., Neil Mehta, Nikhil Bhandari, Henry Meyer, Ben Rada Martin, Yulia Bocharnikova, Anastasia Shalaeva, Quentin MarbachGlobal MacroBase Metals Analyst: Copper: Critical and Supply Constrained: $10,000 Is the New Price FloorCommodities Research-Eoin Dinsmore, Aurelia Waltham, Lavinia Forcellese, Daan Struyven, Samantha DartBase Metals Analyst: Aluminium: Delaying Our Bearish Price Forecast to a Low of $2,350/t in Q4 2026Commodities Research-Eoin Dinsmore, Aurelia Waltham, Lavinia Forcellese, Daan Struyven, Samantha DartGlobal Rates Notes: JGBs after the LDP Presidential ElectionEconomics Research-Bill Zu, William Marshall, George ColeFX in Focus: USD/JPY after the LDP ElectionEconomics Research-Michael Cahill, Karen Reichgott Fishman, Isabella Rosenberg, Stuart Jenkins, Lexi KanterRating ChangesCompany NameTickerNewOldRating SinceAPA GroupAPA.AXNeutralNot Available6 Oct 25Initiations and Resumptions of CoverageCompany NameTickerNewRating SinceLast priceAPA GroupAPA.AXNeutral6 Oct 25A$9.00Target Price ChangesCompany NameRatingLast priceNewOldTP periodReturn pot.Change DateAPA GroupNeutralA$9.00A$9.0012m0.0%6 Oct 25EPS ChangesCompany NameEPS FY1 (New)EPS FY1 (Old)% ChgTickerCLRatingIndustryChange DateAPA GroupA$0.22----APA.AXNeutralDiversified6 Oct 25Global Investment ResearchThis email has been set up for you as aCustom Alert. If you do not wish to receive this e-mail, clickhereto unsubscribe.For Reg AC certification and other important disclosures, see the Disclosure Appendix, or go toresearch.gs.com/disclosures/hedge.htmlLegal Disclaimers & Disclosures</td><td></td><td></td><td>Australia Daily CableIn FocusAPA Group (APA.AX): Potential for meaningful growth, but policy/demand uncertainty limits near-term opportunities; initiate at NeutralEquity Research-Henry Meyer, Isaac BrookeAPA is uniquely positioned to benefit from a growing reliance on its Southernhaul gas pipeline capacity as Victorian production declines and peak gas demand rises to firm variable renewable power. However, we think major...ANZ EquityGlobal Steel: The steel market barometer: August 2025Equity Research-Marcio Farid, Matt Greene, Paul Young, Trina Chen, Yuting Yang, Mike HarrisCarbonomics: 12 November: Conference agenda and registration link; c.30 CEOs in London to discuss Growth, Energy Security and InnovationEquity Research-Michele Della Vigna, CFA, Alberto Gandolfi, Ajay Patel, Patrick Creuset, Mohammed Moawalla, Duffy Fischer, Georgina Fraser, Ph.D., Neil Mehta, Nikhil Bhandari, Henry Meyer, Ben Rada Martin, Yulia Bocharnikova, Anastasia Shalaeva, Quentin MarbachGlobal MacroBase Metals Analyst: Copper: Critical and Supply Constrained: $10,000 Is the New Price FloorCommodities Research-Eoin Dinsmore, Aurelia Waltham, Lavinia Forcellese, Daan Struyven, Samantha DartBase Metals Analyst: Aluminium: Delaying Our Bearish Price Forecast to a Low of $2,350/t in Q4 2026Commodities Research-Eoin Dinsmore, Aurelia Waltham, Lavinia Forcellese, Daan Struyven, Samantha DartGlobal Rates Notes: JGBs after the LDP Presidential ElectionEconomics Research-Bill Zu, William Marshall, George ColeFX in Focus: USD/JPY after the LDP ElectionEconomics Research-Michael Cahill, Karen Reichgott Fishman, Isabella Rosenberg, Stuart Jenkins, Lexi KanterRating ChangesCompany NameTickerNewOldRating SinceAPA GroupAPA.AXNeutralNot Available6 Oct 25Initiations and Resumptions of CoverageCompany NameTickerNewRating SinceLast priceAPA GroupAPA.AXNeutral6 Oct 25A$9.00Target Price ChangesCompany NameRatingLast priceNewOldTP periodReturn pot.Change DateAPA GroupNeutralA$9.00A$9.0012m0.0%6 Oct 25EPS ChangesCompany NameEPS FY1 (New)EPS FY1 (Old)% ChgTickerCLRatingIndustryChange DateAPA GroupA$0.22----APA.AXNeutralDiversified6 Oct 25Global Investment ResearchThis email has been set up for you as aCustom Alert. If you do not wish to receive this e-mail, clickhereto unsubscribe.For Reg AC certification and other important disclosures, see the Disclosure Appendix, or go toresearch.gs.com/disclosures/hedge.htmlLegal Disclaimers & Disclosures</td><td></td><td></td><td>In Focus</td><td></td></tr><tr><td></td><td></td></tr><tr><td></td></tr><tr><td>Australia Daily CableIn FocusAPA Group (APA.AX): Potential for meaningful growth, but policy/demand uncertainty limits near-term opportunities; initiate at NeutralEquity Research-Henry Meyer, Isaac BrookeAPA is uniquely positioned to benefit from a growing reliance on its Southernhaul gas pipeline capacity as Victorian production declines and peak gas demand rises to firm variable renewable power. However, we think major...ANZ EquityGlobal Steel: The steel market barometer: August 2025Equity Research-Marcio Farid, Matt Greene, Paul Young, Trina Chen, Yuting Yang, Mike HarrisCarbonomics: 12 November: Conference agenda and registration link; c.30 CEOs in London to discuss Growth, Energy Security and InnovationEquity Research-Michele Della Vigna, CFA, Alberto Gandolfi, Ajay Patel, Patrick Creuset, Mohammed Moawalla, Duffy Fischer, Georgina Fraser, Ph.D., Neil Mehta, Nikhil Bhandari, Henry Meyer, Ben Rada Martin, Yulia Bocharnikova, Anastasia Shalaeva, Quentin MarbachGlobal MacroBase Metals Analyst: Copper: Critical and Supply Constrained: $10,000 Is the New Price FloorCommodities Research-Eoin Dinsmore, Aurelia Waltham, Lavinia Forcellese, Daan Struyven, Samantha DartBase Metals Analyst: Aluminium: Delaying Our Bearish Price Forecast to a Low of $2,350/t in Q4 2026Commodities Research-Eoin Dinsmore, Aurelia Waltham, Lavinia Forcellese, Daan Struyven, Samantha DartGlobal Rates Notes: JGBs after the LDP Presidential ElectionEconomics Research-Bill Zu, William Marshall, George ColeFX in Focus: USD/JPY after the LDP ElectionEconomics Research-Michael Cahill, Karen Reichgott Fishman, Isabella Rosenberg, Stuart Jenkins, Lexi KanterRating ChangesCompany NameTickerNewOldRating SinceAPA GroupAPA.AXNeutralNot Available6 Oct 25Initiations and Resumptions of CoverageCompany NameTickerNewRating SinceLast priceAPA GroupAPA.AXNeutral6 Oct 25A$9.00Target Price ChangesCompany NameRatingLast priceNewOldTP periodReturn pot.Change DateAPA GroupNeutralA$9.00A$9.0012m0.0%6 Oct 25EPS ChangesCompany NameEPS FY1 (New)EPS FY1 (Old)% ChgTickerCLRatingIndustryChange DateAPA GroupA$0.22----APA.AXNeutralDiversified6 Oct 25Global Investment ResearchThis email has been set up for you as aCustom Alert. If you do not wish to receive this e-mail, clickhereto unsubscribe.For Reg AC certification and other important disclosures, see the Disclosure Appendix, or go toresearch.gs.com/disclosures/hedge.htmlLegal Disclaimers & Disclosures</td><td></td><td></td><td>In Focus</td><td></td><td></td><td></td><td>APA Group (APA.AX): Potential for meaningful growth, but policy/demand uncertainty limits near-term opportunities; initiate at Neutral</td></tr><tr><td></td></tr><tr><td></td><td>In Focus</td><td></td></tr><tr><td></td></tr><tr><td></td></tr><tr><td>APA Group (APA.AX): Potential for meaningful growth, but policy/demand uncertainty limits near-term opportunities; initiate at Neutral</td></tr><tr><td>Equity Research-Henry Meyer, Isaac Brooke</td></tr></table><table class="goldman-table"><tr><th>Company Name</th><th>Ticker</th><th>New</th><th>Old</th><th>Rating Since</th><th>Company Name</th><th>Ticker</th><th>New</th></tr><tr><td></td><td></td></tr><tr><td></td></tr><tr><td>Australia Daily CableIn FocusAPA Group (APA.AX): Potential for meaningful growth, but policy/demand uncertainty limits near-term opportunities; initiate at NeutralEquity Research-Henry Meyer, Isaac BrookeAPA is uniquely positioned to benefit from a growing reliance on its Southernhaul gas pipeline capacity as Victorian production declines and peak gas demand rises to firm variable renewable power. However, we think major...ANZ EquityGlobal Steel: The steel market barometer: August 2025Equity Research-Marcio Farid, Matt Greene, Paul Young, Trina Chen, Yuting Yang, Mike HarrisCarbonomics: 12 November: Conference agenda and registration link; c.30 CEOs in London to discuss Growth, Energy Security and InnovationEquity Research-Michele Della Vigna, CFA, Alberto Gandolfi, Ajay Patel, Patrick Creuset, Mohammed Moawalla, Duffy Fischer, Georgina Fraser, Ph.D., Neil Mehta, Nikhil Bhandari, Henry Meyer, Ben Rada Martin, Yulia Bocharnikova, Anastasia Shalaeva, Quentin MarbachGlobal MacroBase Metals Analyst: Copper: Critical and Supply Constrained: $10,000 Is the New Price FloorCommodities Research-Eoin Dinsmore, Aurelia Waltham, Lavinia Forcellese, Daan Struyven, Samantha DartBase Metals Analyst: Aluminium: Delaying Our Bearish Price Forecast to a Low of $2,350/t in Q4 2026Commodities Research-Eoin Dinsmore, Aurelia Waltham, Lavinia Forcellese, Daan Struyven, Samantha DartGlobal Rates Notes: JGBs after the LDP Presidential ElectionEconomics Research-Bill Zu, William Marshall, George ColeFX in Focus: USD/JPY after the LDP ElectionEconomics Research-Michael Cahill, Karen Reichgott Fishman, Isabella Rosenberg, Stuart Jenkins, Lexi KanterRating ChangesCompany NameTickerNewOldRating SinceAPA GroupAPA.AXNeutralNot Available6 Oct 25Initiations and Resumptions of CoverageCompany NameTickerNewRating SinceLast priceAPA GroupAPA.AXNeutral6 Oct 25A$9.00Target Price ChangesCompany NameRatingLast priceNewOldTP periodReturn pot.Change DateAPA GroupNeutralA$9.00A$9.0012m0.0%6 Oct 25EPS ChangesCompany NameEPS FY1 (New)EPS FY1 (Old)% ChgTickerCLRatingIndustryChange DateAPA GroupA$0.22----APA.AXNeutralDiversified6 Oct 25Global Investment ResearchThis email has been set up for you as aCustom Alert. If you do not wish to receive this e-mail, clickhereto unsubscribe.For Reg AC certification and other important disclosures, see the Disclosure Appendix, or go toresearch.gs.com/disclosures/hedge.htmlLegal Disclaimers & Disclosures</td><td></td><td></td><td>In Focus</td><td></td><td></td><td></td><td>APA Group (APA.AX): Potential for meaningful growth, but policy/demand uncertainty limits near-term opportunities; initiate at Neutral</td></tr><tr><td></td></tr><tr><td></td><td>In Focus</td><td></td></tr><tr><td></td></tr><tr><td></td></tr><tr><td>APA Group (APA.AX): Potential for meaningful growth, but policy/demand uncertainty limits near-term opportunities; initiate at Neutral</td></tr><tr><td>Equity Research-Henry Meyer, Isaac Brooke</td></tr><tr><td>APA is uniquely positioned to benefit from a growing reliance on its Southernhaul gas pipeline capacity as Victorian production declines and peak gas demand rises to firm variable renewable power. However, we think major...</td></tr></table></div></div>
+    <script>
+        function showEmail(num) {
+            // Hide all emails
+            document.querySelectorAll('.email-detail').forEach(e => e.classList.remove('active'));
+            // Show selected email
+            document.getElementById('email-' + num).classList.add('active');
+            // Hide email list
+            document.querySelector('.email-list').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

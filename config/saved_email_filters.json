@@ -1,0 +1,539 @@
+[
+  {
+    "id": 1,
+    "name": "ITAU POLITICO",
+    "description": "",
+    "config": {
+      "time_range": "last_24h",
+      "sender": {
+        "enabled": true,
+        "logic": "OR",
+        "groups": [
+          {
+            "logic": "OR",
+            "conditions": [
+              {
+                "field": "sender_email",
+                "operator": "contains",
+                "value": "pedro.ribeiro"
+              }
+            ]
+          }
+        ]
+      },
+      "subject": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": []
+      },
+      "body": {
+        "enabled": true,
+        "logic": "AND",
+        "groups": [
+          {
+            "logic": "OR",
+            "conditions": [
+              {
+                "field": "body",
+                "operator": "contains",
+                "value": "CAC"
+              },
+              {
+                "field": "body",
+                "operator": "contains",
+                "value": "INFORME"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "created": "2025-11-24T16:57:07.038882"
+  },
+  {
+    "id": 2,
+    "name": "GOLDMAN SACHS",
+    "description": "",
+    "config": {
+      "time_range": "last_24h",
+      "sender": {
+        "enabled": true,
+        "logic": "OR",
+        "groups": [
+          {
+            "logic": "OR",
+            "conditions": [
+              {
+                "field": "sender_email",
+                "operator": "contains",
+                "value": "gs.com"
+              }
+            ]
+          }
+        ]
+      },
+      "subject": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": []
+      },
+      "body": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": []
+      }
+    },
+    "created": "2025-11-24T17:02:52.657194"
+  },
+  {
+    "id": 3,
+    "name": "Breakfast With Dave ",
+    "description": "",
+    "config": {
+      "time_range": "last_24h",
+      "sender": {
+        "enabled": true,
+        "logic": "OR",
+        "groups": [
+          {
+            "logic": "OR",
+            "conditions": [
+              {
+                "field": "sender_email",
+                "operator": "contains",
+                "value": "subscriptions@rosenbergresearch.com"
+              }
+            ]
+          }
+        ]
+      },
+      "subject": {
+        "enabled": true,
+        "logic": "AND",
+        "groups": [
+          {
+            "logic": "OR",
+            "conditions": [
+              {
+                "field": "subject",
+                "operator": "contains",
+                "value": "Breakfast with Dave"
+              }
+            ]
+          }
+        ]
+      },
+      "body": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": []
+      }
+    },
+    "created": "2025-11-24T17:05:55.012978"
+  },
+  {
+    "id": 4,
+    "name": "Early Morning With Dave",
+    "description": "",
+    "config": {
+      "time_range": "last_24h",
+      "sender": {
+        "enabled": true,
+        "logic": "OR",
+        "groups": [
+          {
+            "logic": "OR",
+            "conditions": [
+              {
+                "field": "sender_email",
+                "operator": "contains",
+                "value": "subscriptions@rosenbergresearch.com"
+              }
+            ]
+          }
+        ]
+      },
+      "subject": {
+        "enabled": true,
+        "logic": "AND",
+        "groups": [
+          {
+            "logic": "AND",
+            "conditions": [
+              {
+                "field": "subject",
+                "operator": "contains",
+                "value": "Early Morning with Dave"
+              }
+            ]
+          }
+        ]
+      },
+      "body": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": []
+      }
+    },
+    "created": "2025-11-24T17:07:58.179586"
+  },
+  {
+    "id": 5,
+    "name": "AM/FX",
+    "description": "",
+    "config": {
+      "time_range": "last_24h",
+      "sender": {
+        "enabled": true,
+        "logic": "OR",
+        "groups": [
+          {
+            "logic": "OR",
+            "conditions": [
+              {
+                "field": "sender_name",
+                "operator": "contains",
+                "value": "JRoss@spectramarkets.com"
+              }
+            ]
+          }
+        ]
+      },
+      "subject": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": []
+      },
+      "body": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": []
+      }
+    },
+    "created": "2025-11-24T17:09:50.317075"
+  },
+  {
+    "id": 6,
+    "name": "Barrons Daily",
+    "description": "",
+    "config": {
+      "time_range": "last_24h",
+      "sender": {
+        "enabled": true,
+        "logic": "OR",
+        "groups": [
+          {
+            "logic": "OR",
+            "conditions": [
+              {
+                "field": "sender_email",
+                "operator": "contains",
+                "value": "thebarronsdaily@barrons.com"
+              }
+            ]
+          }
+        ]
+      },
+      "subject": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": []
+      },
+      "body": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": []
+      }
+    },
+    "created": "2025-11-24T17:11:47.116387"
+  },
+  {
+    "id": 7,
+    "name": "Torsten",
+    "description": "",
+    "config": {
+      "time_range": "last_24h",
+      "sender": {
+        "enabled": true,
+        "logic": "OR",
+        "groups": [
+          {
+            "logic": "OR",
+            "conditions": [
+              {
+                "field": "sender_name",
+                "operator": "contains",
+                "value": "agm@apollo.com"
+              }
+            ]
+          }
+        ]
+      },
+      "subject": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": []
+      },
+      "body": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": []
+      }
+    },
+    "created": "2025-11-24T17:13:01.205025"
+  },
+  {
+    "id": 8,
+    "name": "Bloomberg Economics Daily",
+    "description": "",
+    "config": {
+      "time_range": "last_24h",
+      "sender": {
+        "enabled": true,
+        "logic": "AND",
+        "groups": [
+          {
+            "logic": "AND",
+            "conditions": [
+              {
+                "field": "sender_name",
+                "operator": "contains",
+                "value": "noreply@news.bloomberg.com"
+              }
+            ]
+          }
+        ]
+      },
+      "subject": {
+        "enabled": true,
+        "logic": "OR",
+        "groups": [
+          {
+            "logic": "AND",
+            "conditions": [
+              {
+                "field": "subject",
+                "operator": "contains",
+                "value": "Economics Daily"
+              }
+            ]
+          }
+        ]
+      },
+      "body": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": []
+      }
+    },
+    "created": "2025-11-24T17:17:13.572672"
+  },
+  {
+    "id": 9,
+    "name": "John Authers",
+    "description": "",
+    "config": {
+      "time_range": "last_24h",
+      "sender": {
+        "enabled": true,
+        "logic": "AND",
+        "groups": [
+          {
+            "logic": "OR",
+            "conditions": [
+              {
+                "field": "sender_name",
+                "operator": "contains",
+                "value": "noreply@news.bloomberg.com"
+              }
+            ]
+          }
+        ]
+      },
+      "subject": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": [
+          {
+            "logic": "AND",
+            "conditions": [
+              {
+                "field": "subject",
+                "operator": "contains",
+                "value": "Economics Daily"
+              }
+            ]
+          }
+        ]
+      },
+      "body": {
+        "enabled": true,
+        "logic": "AND",
+        "groups": [
+          {
+            "logic": "OR",
+            "conditions": [
+              {
+                "field": "body",
+                "operator": "contains",
+                "value": "John Authers\u2019"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "created": "2025-11-24T17:20:35.862898"
+  },
+  {
+    "id": 10,
+    "name": "Robin Brooks",
+    "description": "",
+    "config": {
+      "time_range": "last_24h",
+      "sender": {
+        "enabled": true,
+        "logic": "OR",
+        "groups": [
+          {
+            "logic": "OR",
+            "conditions": [
+              {
+                "field": "sender_email",
+                "operator": "contains",
+                "value": "robinjbrooks@substack.com"
+              }
+            ]
+          }
+        ]
+      },
+      "subject": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": []
+      },
+      "body": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": []
+      }
+    },
+    "created": "2025-11-24T17:22:10.197920"
+  },
+  {
+    "id": 11,
+    "name": "Mohamed El-Erian",
+    "description": "",
+    "config": {
+      "time_range": "last_24h",
+      "sender": {
+        "enabled": true,
+        "logic": "OR",
+        "groups": [
+          {
+            "logic": "OR",
+            "conditions": [
+              {
+                "field": "sender_email",
+                "operator": "contains",
+                "value": "mohamedelerian@substack.com"
+              }
+            ]
+          }
+        ]
+      },
+      "subject": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": []
+      },
+      "body": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": []
+      }
+    },
+    "created": "2025-11-24T17:23:37.642168"
+  },
+  {
+    "id": 12,
+    "name": "ChartStorm",
+    "description": "",
+    "config": {
+      "time_range": "last_24h",
+      "sender": {
+        "enabled": true,
+        "logic": "OR",
+        "groups": [
+          {
+            "logic": "OR",
+            "conditions": [
+              {
+                "field": "sender_name",
+                "operator": "contains",
+                "value": "chartstorm@substack.com>"
+              }
+            ]
+          }
+        ]
+      },
+      "subject": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": []
+      },
+      "body": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": []
+      }
+    },
+    "created": "2025-11-24T17:30:25.337953"
+  },
+  {
+    "id": 13,
+    "name": "Adam Tooze",
+    "description": "",
+    "config": {
+      "time_range": "last_24h",
+      "sender": {
+        "enabled": true,
+        "logic": "OR",
+        "groups": [
+          {
+            "logic": "OR",
+            "conditions": [
+              {
+                "field": "sender_email",
+                "operator": "contains",
+                "value": "adamtooze+chartbook-top-links@substack.com"
+              }
+            ]
+          }
+        ]
+      },
+      "subject": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": [
+          {
+            "logic": "OR",
+            "conditions": [
+              {
+                "field": "subject",
+                "operator": "contains",
+                "value": "adamtooze+chartbook-top-links@substack.com"
+              }
+            ]
+          }
+        ]
+      },
+      "body": {
+        "enabled": false,
+        "logic": "OR",
+        "groups": []
+      }
+    },
+    "created": "2025-11-24T17:32:48.729062"
+  }
+]
